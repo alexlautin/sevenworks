@@ -16,7 +16,7 @@ export function DemoBanner() {
   return (
     <div
       role="status"
-      className="relative z-[60] flex h-9 shrink-0 items-center justify-center gap-2 border-b border-accent/50 bg-accent/30 px-4 text-xs text-ink sm:text-sm"
+      className="relative z-60 flex h-9 shrink-0 items-center justify-center gap-2 border-b border-accent/50 bg-accent/30 px-4 text-xs text-ink sm:text-sm"
     >
       <span className="truncate">
         <span className="font-semibold">Demo mode</span>

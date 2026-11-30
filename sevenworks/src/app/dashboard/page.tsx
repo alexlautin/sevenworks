@@ -85,7 +85,7 @@ function Dashboard() {
           <button
             onClick={onCreate}
             disabled={creating}
-            className="group flex aspect-[8.5/11] w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-line text-subtle transition hover:border-accent hover:bg-accent/10 hover:text-ink"
+            className="group flex aspect-8.5/11 w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-line text-subtle transition hover:border-accent hover:bg-accent/10 hover:text-ink"
           >
             <span className="grid h-12 w-12 place-items-center rounded-full bg-muted text-2xl transition group-hover:bg-accent/40">
               <LuPlus />
@@ -95,13 +95,13 @@ function Dashboard() {
         </li>
         {resumes === null
           ? Array.from({ length: 3 }, (_, i) => (
-              <li key={i} className="aspect-[8.5/11] animate-pulse rounded-xl bg-muted" />
+              <li key={i} className="aspect-8.5/11 animate-pulse rounded-xl bg-muted" />
             ))
           : resumes.map((r) => {
               const t = getTemplateInfo(resolveLegacyId(r.templateId));
               return (
                 <li key={r.id} className="group relative">
-                  <Link href={`/editor?id=${r.id}`} className="block rounded-xl transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                  <Link href={`/editor?id=${r.id}`} className="block rounded-xl transition focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-accent">
                     <div className="transition group-hover:-translate-y-1 group-hover:shadow-page">
                       <TemplateThumb id={t.id} name={t.name} />
                     </div>

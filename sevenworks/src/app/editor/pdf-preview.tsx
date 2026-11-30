@@ -44,12 +44,15 @@ export function PdfPreview({ templateId, data, zoom }: Props) {
   useEffect(() => {
     if (!width) return;
     const id = ++run.current;
+    // Show the "updating" state for the whole debounce, not only once rendering starts.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setUpdating(true);
     const timer = setTimeout(async () => {
       try {
         const [pdfjs, blob] = await Promise.all([loadPdfJs(), renderPdfBlob(templateId, data)]);
         if (id !== run.current) return;
-        const doc = await pdfjs.getDocument({ data: await blob.arrayBuffer() }).promise;
+        const task = pdfjs.getDocument({ data: await blob.arrayBuffer() });
+        const doc = await task.promise;
         const pageWidth = Math.min(width - 32, 900) * zoom;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const canvases: HTMLCanvasElement[] = [];
@@ -61,12 +64,12 @@ export function PdfPreview({ templateId, data, zoom }: Props) {
           canvas.width = Math.floor(viewport.width);
           canvas.height = Math.floor(viewport.height);
           canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
-          canvas.className = "mx-auto block rounded-sm bg-white shadow-page";
+          canvas.className = "mx-auto block rounded-xs bg-white shadow-page";
           canvas.setAttribute("aria-label", `Resume page ${n}`);
           await page.render({ canvas, canvasContext: canvas.getContext("2d")!, viewport }).promise;
           canvases.push(canvas);
         }
-        await doc.destroy();
+        await task.destroy();
         if (id !== run.current || !pagesRef.current) return;
         pagesRef.current.replaceChildren(...canvases);
         setState("ready");
@@ -82,7 +85,7 @@ export function PdfPreview({ templateId, data, zoom }: Props) {
 
   return (
     <div className="relative h-full w-full">
-      <div ref={boxRef} className="h-full overflow-auto [scrollbar-gutter:stable]">
+      <div ref={boxRef} className="h-full overflow-auto scrollbar-gutter-stable">
         <div ref={pagesRef} className="flex min-w-fit flex-col gap-6 px-4 py-6" />
       </div>
       {state === "loading" && (
