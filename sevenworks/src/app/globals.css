@@ -1,66 +1,112 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-/* Colour tokens as RGB triplets so Tailwind opacity modifiers work (bg-surface/80). */
-:root {
-  --bg: 250 250 250;
-  --surface: 255 255 255;
-  --surface-muted: 244 244 245;
-  --border: 228 228 231;
-  --text: 24 24 27;
-  --text-muted: 113 113 122;
-  --accent: 230 189 185; /* brand #E6BDB9 */
-  --accent-ink: 176 92 84;
-  --primary: 24 24 27;
-  --on-primary: 255 255 255;
-  color-scheme: light;
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-bg: rgb(var(--bg));
+  --color-surface: rgb(var(--surface));
+  --color-muted: rgb(var(--surface-muted));
+  --color-line: rgb(var(--border));
+  --color-ink: rgb(var(--text));
+  --color-subtle: rgb(var(--text-muted));
+  --color-accent: rgb(var(--accent));
+  --color-accent-ink: rgb(var(--accent-ink));
+  --color-primary: rgb(var(--primary));
+  --color-on-primary: rgb(var(--on-primary));
+  --color-navy: #2b2d42;
+  --color-rose: #e6bdb9;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-inter), system-ui, sans-serif;
+
+  --shadow-page:
+    0 1px 2px rgb(16 17 30 / 0.06), 0 12px 32px -8px rgb(16 17 30 / 0.18);
+  --shadow-soft:
+    0 1px 2px rgb(16 17 30 / 0.05), 0 4px 16px -6px rgb(16 17 30 / 0.12);
 }
 
-html,
-body {
-  min-height: 100%;
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 }
 
-body {
-  @apply bg-bg text-ink antialiased;
-}
-
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 h-9 rounded-lg px-3.5 text-sm font-medium transition
-      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/30
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 h-9 rounded-lg px-3.5 text-sm font-medium transition
+      focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/30
       disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .btn-primary {
-    @apply bg-primary text-on-primary shadow-sm hover:bg-primary/85;
-  }
-  .btn-secondary {
-    @apply border border-line bg-surface text-ink shadow-sm hover:bg-muted;
-  }
-  .btn-ghost {
-    @apply text-subtle hover:bg-muted hover:text-ink;
-  }
-  .card {
-    @apply rounded-xl border border-line bg-surface shadow-sm;
-  }
-  .field-label {
-    @apply mb-1.5 block text-[13px] font-medium text-ink/80;
-  }
-  .field {
-    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink shadow-sm placeholder:text-subtle/70
-      transition focus:border-ink/40 focus:outline-none focus:ring-4 focus:ring-ink/5;
-  }
-  .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.12em] text-subtle;
+}
+
+@utility btn-primary {
+  @apply bg-primary text-on-primary shadow-xs hover:bg-primary/85;
+}
+
+@utility btn-secondary {
+  @apply border border-line bg-surface text-ink shadow-xs hover:bg-muted;
+}
+
+@utility btn-ghost {
+  @apply text-subtle hover:bg-muted hover:text-ink;
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-surface shadow-xs;
+}
+
+@utility field-label {
+  @apply mb-1.5 block text-[13px] font-medium text-ink/80;
+}
+
+@utility field {
+  @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink shadow-xs placeholder:text-subtle/70
+      transition focus:border-ink/40 focus:outline-hidden focus:ring-4 focus:ring-ink/5;
+}
+
+@utility eyebrow {
+  @apply text-xs font-medium uppercase tracking-[0.12em] text-subtle;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
 @layer utilities {
-  .no-scrollbar {
-    scrollbar-width: none;
+  /* Colour tokens as RGB triplets so Tailwind opacity modifiers work (bg-surface/80). */
+  :root {
+    --bg: 250 250 250;
+    --surface: 255 255 255;
+    --surface-muted: 244 244 245;
+    --border: 228 228 231;
+    --text: 24 24 27;
+    --text-muted: 113 113 122;
+    --accent: 230 189 185; /* brand #E6BDB9 */
+    --accent-ink: 176 92 84;
+    --primary: 24 24 27;
+    --on-primary: 255 255 255;
+    color-scheme: light;
   }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased;
   }
 }

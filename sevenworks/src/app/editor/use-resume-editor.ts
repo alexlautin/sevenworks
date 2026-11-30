@@ -16,14 +16,17 @@ export function useResumeEditor(id: string | null) {
   const pending = useRef<Partial<Pick<Resume, "name" | "templateId" | "formData">>>({});
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    if (!id) {
-      setError("No resume selected.");
-      return;
-    }
-    let cancelled = false;
+  // Clear the previous resume while a different one loads.
+  const [loadedId, setLoadedId] = useState(id);
+  if (id !== loadedId) {
+    setLoadedId(id);
     setResume(null);
     setError(null);
+  }
+
+  useEffect(() => {
+    if (!id) return;
+    let cancelled = false;
     getResume(id)
       .then((r) => {
         if (cancelled) return;
@@ -103,5 +106,5 @@ export function useResumeEditor(id: string | null) {
     [queue],
   );
 
-  return { resume, error, status, setField, updateData, setTemplate, setName, saveNow: flush };
+  return { resume, error: id ? error : "No resume selected.", status, setField, updateData, setTemplate, setName, saveNow: flush };
 }

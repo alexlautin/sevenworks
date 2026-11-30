@@ -118,7 +118,7 @@ function Editor() {
         <span className="h-5 w-px bg-line" aria-hidden />
         <input
           aria-label="Resume name"
-          className="min-w-0 max-w-xs flex-1 truncate rounded-md bg-transparent px-2 py-1 text-sm font-medium hover:bg-muted focus:bg-muted focus:outline-none"
+          className="min-w-0 max-w-xs flex-1 truncate rounded-md bg-transparent px-2 py-1 text-sm font-medium hover:bg-muted focus:bg-muted focus:outline-hidden"
           value={resume.name}
           onChange={(e) => setName(e.target.value)}
         />
@@ -196,7 +196,7 @@ function Editor() {
         >
           <div className="no-scrollbar flex shrink-0 items-center gap-2 overflow-x-auto border-b border-line bg-surface px-3 py-2">
             {styleControls}
-            <div className="ml-auto hidden shrink-0 items-center rounded-lg border border-line shadow-sm lg:flex">
+            <div className="ml-auto hidden shrink-0 items-center rounded-lg border border-line shadow-xs lg:flex">
               <button className="grid h-8 w-8 place-items-center text-subtle hover:text-ink" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.1).toFixed(1)))}>
                 <LuMinus />
               </button>
@@ -229,11 +229,11 @@ function Select({
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="relative flex h-8 shrink-0 items-center rounded-lg border border-line bg-surface pl-2.5 text-[13px] shadow-sm hover:bg-muted">
+    <label className="relative flex h-8 shrink-0 items-center rounded-lg border border-line bg-surface pl-2.5 text-[13px] shadow-xs hover:bg-muted">
       <span className="hidden text-subtle 2xl:inline">{label}</span>
       <select
         aria-label={label}
-        className="h-full cursor-pointer appearance-none bg-transparent pr-7 font-medium text-ink focus:outline-none 2xl:pl-1.5"
+        className="h-full cursor-pointer appearance-none bg-transparent pr-7 font-medium text-ink focus:outline-hidden 2xl:pl-1.5"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useDemoMode } from "@/lib/demo";
@@ -9,13 +9,14 @@ import { useAuth } from "./auth";
 
 // Lets a page render in demo mode or for a signed-in user. Otherwise it points to the demo
 // (accounts off) or sends the visitor to sign in.
+const noopSubscribe = () => () => {};
+
 export function RequireWorkspace({ children }: { children: ReactNode }) {
   const demo = useDemoMode();
   const { user, loading } = useAuth();
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  // False during server render and hydration, true once running in the browser.
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   useEffect(() => {
     if (mounted && !demo && accountsEnabled && !loading && !user) router.replace("/register/login");

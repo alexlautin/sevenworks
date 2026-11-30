@@ -88,7 +88,7 @@ function EntryList<T>({
   return (
     <div className="space-y-4">
       {items.map((item, i) => (
-        <div key={i} className="rounded-xl border border-line bg-surface p-4 shadow-sm">
+        <div key={i} className="rounded-xl border border-line bg-surface p-4 shadow-xs">
           <div className="mb-3 flex items-center gap-1">
             <p className="min-w-0 flex-1 truncate text-sm font-semibold">{title(item, i)}</p>
             <button type="button" className="rounded-md p-1.5 text-subtle transition hover:bg-muted hover:text-ink disabled:opacity-30" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}>
@@ -124,7 +124,7 @@ function Bullets({ bullets, onChange }: { bullets: string[] | undefined; onChang
           <div key={i} className="flex items-start gap-2">
             <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-subtle/50" aria-hidden />
             <textarea
-              className="field min-h-[2.5rem] resize-none [field-sizing:content]"
+              className="field min-h-10 resize-none field-sizing-content"
               rows={2}
               value={b}
               placeholder="Start with a verb and a result, e.g. Grew sign-ups 30% by…"
@@ -275,7 +275,7 @@ function Skills({ data, update }: SectionProps) {
       <label className="block">
         <span className="field-label">Skills and interests</span>
         <textarea
-          className="field min-h-[10rem] resize-none [field-sizing:content]"
+          className="field min-h-40 resize-none field-sizing-content"
           value={data.skillsInterests ?? ""}
           onChange={(e) => update((d) => ({ ...d, skillsInterests: e.target.value }))}
         />
