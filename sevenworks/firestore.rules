@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Each signed-in user can only read and write their own resumes:
+// user_resumes/{uid}/resumes/{resumeId}. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /user_resumes/{uid}/resumes/{resumeId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['templateID', 'name', 'formData', 'createdAt', 'lastModified']);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
